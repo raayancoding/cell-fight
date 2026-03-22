@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bacteria Evolution Game</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: #000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            font-family: Arial, sans-serif;
+            color: white;
+        }
+
+        canvas {
+            display: block;
+        }
+
+        #ui {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            font-size: 18px;
+        }
+
+        #saveContainer {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .saveSlot {
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            border: 1px solid #666;
+            padding: 5px 10px;
+            font-size: 12px;
+            cursor: pointer;
+            border-radius: 3px;
+            min-width: 80px;
+        }
+
+        .saveSlot:hover {
+            background: rgba(100, 100, 100, 0.7);
+        }
+
+        .saveSlot.empty {
+            color: #aaa;
+        }
+
+        #gameOver {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            display: none;
+        }
+
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        #narrative {
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 220px;
+            font-size: 16px;
+            line-height: 1.8;
+            text-align: right;
+            color: rgba(255, 255, 255, 0.9);
+            font-style: italic;
+            font-weight: 500;
+            opacity: 0;
+            transition: opacity 0.8s ease;
+            pointer-events: none;
+            text-shadow: 0 0 15px rgba(100, 150, 255, 0.6), 0 0 5px rgba(0, 0, 0, 0.8);
+        }
+
+        #narrative.show {
+            opacity: 1;
+        }
+
+        .narrative-year {
+            color: #ffaa44;
+            font-size: 14px;
+            text-shadow: 0 0 10px rgba(255, 170, 68, 0.8);
+        }
+
+        .narrative-meteor {
+            color: #ff6b6b;
+            font-weight: bold;
+            text-shadow: 0 0 10px rgba(255, 107, 107, 0.8);
+        }
+
+        .narrative-earth {
+            color: #ff6b6b;
+            text-shadow: 0 0 10px rgba(78, 204, 153, 0.8);
+        }
+
+        .narrative-collision {
+            color: #ffd700;
+            font-weight: bold;
+            text-shadow: 0 0 15px rgba(255, 215, 0, 0.9);
+        }
+
+        .narrative-life {
+            color: #66ff99;
+            font-size: 18px;
+            font-weight: bold;
+            text-shadow: 0 0 20px rgba(102, 255, 153, 1);
+        }
+    </style>
+</head>
+
+<body>
+    <canvas id="gameCanvas" width="700" height="1100"></canvas>
+    <div id="narrative"></div>
+    <div id="ui">
+        <div>Score: <span id="score">0</span></div>
+        <div><span id="level">Bacteria</span></div>
+        <div>Progress: <span id="eats">0</span>/<span id="target">20</span></div>
+        <div>Size: <span id="size">1</span></div>
+    </div>
+    <div id="saveContainer">
+        <button class="saveSlot" id="saveBtn">Save Game</button>
+        <button class="saveSlot empty" id="loadBtn1">Load Slot 1</button>
+        <button class="saveSlot empty" id="loadBtn2">Load Slot 2</button>
+        <button class="saveSlot empty" id="loadBtn3">Load Slot 3</button>
+    </div>
+    <div id="gameOver">
+        <h2>Game Over</h2>
+        <button id="restartBtn">Restart Game</button>
+    </div>
+    <script src="three.min.js"></script>
+    <script src="entities.js"></script>
+    <script src="scenes.js"></script>
+    <script src="game.js"></script>
+</body>
+
+</html>
